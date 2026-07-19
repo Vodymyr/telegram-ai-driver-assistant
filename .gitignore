@@ -26,3 +26,20 @@ __pycache__/
 
 # Windows
 Thumbs.db
+
+*.session
+
+# Compiled Python files
+*.pyc
+*.pyd
+
+# Coverage
+.coverage
+htmlcov/
+
+# VS Code
+.vscode/
+
+# Environment folders
+env/
+venv/

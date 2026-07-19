@@ -1,5 +1,13 @@
+from app.core.config import PHONE
+from app.telegram.client import client
+
+
 def main():
-    print("Telegram AI Driver Assistant started")
+    print("Connecting to Telegram...")
+
+    client.start(phone=PHONE)
+
+    print("Connected successfully!")
 
 
 if __name__ == "__main__":
