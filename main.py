@@ -5,9 +5,13 @@ from app.core.config import PHONE
 from app.services.telegram_reader import read_messages
 from app.telegram.client import client
 from app.telegram.dialogs import get_dialogs
+from app.database.init_db import init_db
+from app.services.opportunity_service import save_opportunities
 
 
 async def main():
+    init_db()
+
     print("Connecting to Telegram...")
 
     await client.start(phone=PHONE)
@@ -22,6 +26,8 @@ async def main():
     )
 
     summary = await summarize_messages(messages)
+
+    save_opportunities(summary)
 
     print("\n")
     print("=" * 70)
