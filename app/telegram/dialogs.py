@@ -6,5 +6,7 @@ async def get_dialogs():
 
     print("\n=== Your chats ===\n")
 
-    for dialog in dialogs[:20]:
+    for dialog in dialogs:
         print(dialog.name)
+
+    return dialogs

@@ -44,13 +44,8 @@ async def read_messages(chat_name: str, limit: int = 100):
                     "author": author,
                     "date": message.date.isoformat(),
                     "text": message.text,
+                    "id": message.id,
                 }
-            )
-
-            mark_as_processed(
-                session,
-                chat_name,
-                message.id,
             )
 
         session.close()

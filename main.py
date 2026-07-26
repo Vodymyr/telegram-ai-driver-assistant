@@ -7,7 +7,10 @@ from app.telegram.client import client
 from app.telegram.dialogs import get_dialogs
 from app.database.init_db import init_db
 from app.services.opportunity_service import save_opportunities
-
+from app.database.database import SessionLocal
+from app.services.processed_message_service import mark_as_processed
+from app.services.chat_service import get_enabled_chats
+from app.services.chat_sync_service import sync_chats
 
 async def main():
     init_db()
@@ -18,20 +21,34 @@ async def main():
 
     print("Connected successfully!\n")
 
-    await get_dialogs()
+    dialogs = await get_dialogs()
 
-    messages = await read_messages(
-        chat_name="Чат водіїв Іспанії 🇪🇸",
-        limit=20,
-    )
+    sync_chats(dialogs)
 
-    summary = await summarize_messages(messages)
+    for chat in get_enabled_chats():
 
-    save_opportunities(summary)
+        messages = await read_messages(
+            chat_name=chat.name,
+            limit=20,
+        )
 
-    print("\n")
-    print("=" * 70)
-    print(summary)
+        for message in messages:
+            summary = await summarize_messages([message])
+
+            save_opportunities(summary)
+
+            session = SessionLocal()
+
+            mark_as_processed(
+                session,
+                chat.name,
+                message["id"],
+            )
+
+            session.close()
+
+            print("=" * 70)
+            print(summary)
 
     await client.disconnect()
 
