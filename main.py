@@ -11,6 +11,7 @@ from app.database.database import SessionLocal
 from app.services.processed_message_service import mark_as_processed
 from app.services.chat_service import get_enabled_chats
 from app.services.chat_sync_service import sync_chats
+from app.services.chat_classifier_service import classify_chats
 
 async def main():
     init_db()
@@ -24,6 +25,8 @@ async def main():
     dialogs = await get_dialogs()
 
     sync_chats(dialogs)
+
+    classify_chats()
 
     for chat in get_enabled_chats():
 
